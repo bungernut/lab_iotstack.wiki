@@ -17,7 +17,7 @@ Often the data being served over modbus is something more complex than a 16bit r
 
 It is also important to realize that many microcontrollers such as the LabJack T4 also represents data differently than most modern computers, owing to the different (and more limited) architecture and processor instruction set. This difference is called [Endianness](https://en.wikipedia.org/wiki/Endianness). It is important to take into account the modbus server endianness to properly interpret the data. 
 
-### Read More:  
+# Read More:  
 [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus)  
 [Wikipedia: C Data Types](https://en.wikipedia.org/wiki/C_data_types)   
 [Wikipedia: Endianness](https://en.wikipedia.org/wiki/Endianness)  
