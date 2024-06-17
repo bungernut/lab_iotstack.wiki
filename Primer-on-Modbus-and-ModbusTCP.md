@@ -8,7 +8,7 @@ Bits are binary 0 or 1.
 Registers are 16bit numbers that can be used to represent the data like voltage, temperatures, etc. 
 
 # About Data Types
-Often the data being served over modbus is something more complex than a 16bit register and needs to be interpreted. In theory 16bit can represent $2^16$ (0-65539) unique values. There are many data-typed that can be interpreted from that, however in many cases the data represented needs more precision than 16bit and multiple registers are used to save one data-value, for example a voltage or temperature. It is most common to refer to them as their [C-data-types](https://en.wikipedia.org/wiki/C_data_types), here are the most common data types used:
+Often the data being served over modbus is something more complex than a 16bit register and needs to be interpreted. In theory 16bit can represent $2^{16}$ (0-65539) unique values. There are many data-typed that can be interpreted from that, however in many cases the data represented needs more precision than 16bit and multiple registers are used to save one data-value, for example a voltage or temperature. It is most common to refer to them as their [C-data-types](https://en.wikipedia.org/wiki/C_data_types), here are the most common data types used:
 * Uint16: 0 to 65539  
 * Int16: -32767 to 32767  
 * Uint32:  
