@@ -3,6 +3,6 @@ Documenting solutions for using NodeRed in a lab_iot setting:
 
 * [Primer on Modbus and ModbusTCP](https://github.com/bungernut/lab_iotstack/wiki/Primer-on-Modbus-and-ModbusTCP)
   * NodeRed recipes parsing ModBus variables
-
+* [LabJack Documentation](https://github.com/bungernut/lab_iotstack/wiki/LabJack-Documentation-Links)
 
 
