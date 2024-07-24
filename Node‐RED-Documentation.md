@@ -20,5 +20,5 @@ To get started with Node-RED it would be helpful to go through this YouTube play
 
 [node-red-contrib-uibuilder](https://flows.nodered.org/node/node-red-contrib-uibuilder)
 
-[body-parser](https://www.npmjs.com/package/body-parser)
+[node-red-contrib-pid](https://flows.nodered.org/node/node-red-contrib-pid)
 
