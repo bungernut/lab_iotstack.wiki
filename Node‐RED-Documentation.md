@@ -22,3 +22,4 @@ To get started with Node-RED it would be helpful to go through this YouTube play
 
 [node-red-contrib-pid](https://flows.nodered.org/node/node-red-contrib-pid)
 
+[node-red-node-serialport](https://flows.nodered.org/node/node-red-node-serialport)
