@@ -6,5 +6,6 @@ Documenting solutions for using NodeRed in a lab_iot setting:
   * [Convert two Modbus registers into a floating-point number and vice versa](https://github.com/bungernut/lab_iotstack/wiki/Convert-two-Modbus-registers-into-a-floating-point-number-and-vice-versa)
 
 * [LabJack Documentation](https://github.com/bungernut/lab_iotstack/wiki/LabJack-Documentation-Links)
+* [Node‐RED Documentation](https://github.com/bungernut/lab_iotstack/wiki/Node%E2%80%90RED-Documentation)]
 
 
