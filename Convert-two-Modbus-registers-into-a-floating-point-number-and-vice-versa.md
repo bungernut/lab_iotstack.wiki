@@ -1,5 +1,3 @@
-## Convert two Modbus registers into a floating-point number and vice versa
-
 In Modbus, communication data is usually stored in 16-bit registers, but for some sensor readings or control values it is stored in a 32-bit floating-point number. We need to convert between these formats to accurately interpret the data.
 
 In the 'pump code' floating-point numbers are split into two 16-bit registers. The code snippet provided below is used for combining these registers into a single 32-bit floating-point number.
