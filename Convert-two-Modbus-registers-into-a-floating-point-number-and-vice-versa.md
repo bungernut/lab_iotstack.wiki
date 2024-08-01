@@ -15,4 +15,6 @@ And the following code converts modbus-array to float32:
 ```javascript
 // msg.payload contains the data in int16 array
 var x = msg.payload.buffer.readFloatBE(0); //TODO: what does the 0 do?
+//buffer stores binary data of Modbus registers
+//0 is the starting byte, so the reading of float32 will start from the beginning of the buffer 
 ```
