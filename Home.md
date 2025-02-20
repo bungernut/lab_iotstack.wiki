@@ -7,8 +7,5 @@ Documenting solutions for using NodeRed in a lab_iot setting:
 
 * [LabJack Documentation](https://github.com/bungernut/lab_iotstack/wiki/LabJack-Documentation-Links)
 * [Node‐RED Documentation](https://github.com/bungernut/lab_iotstack/wiki/Node%E2%80%90RED-Documentation)
-
-* [Node-RED Dashboard]
-(https://github.com/bungernut/lab_iotstack/wiki/NodeRed-dashboard)
-
+* [Node‐RED Dashboard](https://github.com/bungernut/lab_iotstack/wiki/Node%E2%80%90RED-Dashboard)
 
