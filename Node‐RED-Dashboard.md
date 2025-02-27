@@ -1,9 +1,13 @@
+# Introduction to Node-RED Dashboard
+
+Node-RED Dashboard is a set of nodes that allows users to create a web-based user interface for monitoring and controlling data flows in Node-RED. It provides various UI components such as buttons, charts, and gauges to visualize and interact with data in real time.
+
 # Accessing Node-RED Dashboard
 
 To access Node-RED Dashboard you need to open [http://localhost:1880/ui](http://localhost:1880/ui)
 
 # Installation 
-* install the node-red-dashboard package
+* Install the node-red-dashboard package
 * Click on the top-right menu "Manage palette".
 * Go to the Install tab.
 * Search for node-red-dashboard you want to use and click Install
@@ -37,17 +41,43 @@ To access Node-RED Dashboard you need to open [http://localhost:1880/ui](http://
 * Each dashboard node passes incoming messages and updates based on the msg.payload value.
 * msg.payload is used for real-time data updates, so widgets update dynamically when receiving new messages.
 * Types of properties that can be passed are:
-Boolean
-Number 
-String
-Array 
-Object 
-Null
+Boolean (true/false values)
+
+- Number (numeric values)
+- String (text values)
+- Array (lists of values)
+- Object (key-value structured data)
+- Null (empty or undefined values)
+
+
 
 
 # Customization
 
+* Changing themes and layouts in the Dashboard settings
 
+* Adjusting sizes, colors, values and grouping of UI elements
+
+
+# Example of Dashboard Usage: Displaying LabJack Temperature Sensor Data
+
+* Install gauge ui node and connect it to the temperature function node
+
+* Install debug node and connect it to the temperature function node
+
+* Customize values, groups, units, range and colors of gauge node
+
+* Deploy all changes
+
+* Activate debug node and start reading debug messages
+
+* Go to http://localhost:1880/ui and check if values displayed on the gauge are the same as the ones you are getting from the debug node for temperature sensor
+
+* Monitor how values dynamically change on dashboard at the same time as they change in msg.payload
+
+
+
+![Example of how Dashboard can be used for visualization of sensor's data](https://tech.scargill.net/wp-content/uploads/2018/04/image.png)
 
 
 
