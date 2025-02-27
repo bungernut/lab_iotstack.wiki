@@ -77,7 +77,10 @@ Boolean (true/false values)
 
 
 
-![Example of how Dashboard can be used for visualization of sensor's data](https://tech.scargill.net/wp-content/uploads/2018/04/image.png)
+![Example of how Dashboard can be used for visualization of sensor's data](http
+<img width="550" alt="Screenshot 2025-02-27 at 11 16 18" src="https://github.com/user-attachments/assets/62a424bd-46a3-4449-b1d5-3cd63b1ea2e0" />
+s://tech.scargill.net/wp-content/uploads/2018/04/image.png)
+* Resources 
 
 
 
