@@ -75,12 +75,190 @@ Boolean (true/false values)
 
 * Monitor how values dynamically change on dashboard at the same time as they change in msg.payload
 
+## Tabs and groups
+* On the right sidebar of node-red, click on the a dropdown and select Dashboard
 
-### ui_chart
+<img width="313" alt="Screenshot 2025-04-17 at 09 45 47" src="https://github.com/user-attachments/assets/42eebc92-a0e1-4448-a689-c3e8889685ad" />
 
-[Example of all ui_chart visualizations]
-(<img width="681" alt="Screenshot 2025-04-17 at 09 32 38" src="https://github.com/user-attachments/assets/2ef8c197-d10f-4e97-b34d-f6b4cfceb12b" />)
+* Than go to layout and under Tabs & Links click + button to create a new tab and under the tab add new group(s)
+* Tabs are similar to the pages, and groups organize your vizualization 
+* Once created, assign your UI nodes to the appropriate group in each node’s config.
 
 
+## Sizing in dashboard
+* You can adjust the sizing of your group as well as widget sizes since dashboard is grid-based
+* to adjust widget click on the ui_visualization you want to adjust and click on "size" there you can select width and height
+
+<img width="416" alt="Screenshot 2025-04-17 at 09 58 37" src="https://github.com/user-attachments/assets/96014716-59f6-47d9-a147-854be05f226a" />
+
+* to resize group you can go to dashboard->layout->select and start editing the group you want to resize and change the width
+
+<img width="416" alt="Screenshot 2025-04-17 at 10 02 03" src="https://github.com/user-attachments/assets/2c8ce511-e03c-44d5-ab6e-6022d1280c01" />
+
+* if you will select size 6x1 for widgets and 12x1 for your group you will get a cleaner and more balanced layout
+
+## ui_chart
+# It allows you to visualize real-time data in various chart forms that we will discuss below.
+1. Add a chart node by dragging ui_chart node into your flow
+2. Double click to set up
+* Group: Assigns the chart to a dashboard group
+* Label: This is the title shown above the chart on the dashboard
+* Chart type: to select how your data will be visualized. 
+Options are: 
+* line 
+* bar (vertical)
+* horizontal bar 
+* pie 
+* polar area 
+* radar 
+* Legend: Shows labels for each data series
+* X-axis: Controls how much data over time to display or display a fixed number of points
+* Y-axis: Defines the value range shown vertically. Minimum expected value and maximum expected value
+* X-axis Label: Format for displaying timestamps along the X-axis.
+* as UTC: to display in Coordinated Universal Time instead of local time.
+* Series Colours: You can assign different colors to differentiate multiple inputs.
+* Interpolate (for linear graph)
+Controls how the lines are drawn between points:
+* linear: Straight lines between points
+* step: Creates step-wise plots
+* bezier, cubic, cubic-mono: Smooth curves 
+
+### One of the possible sways to set up a basic ui_chart is to:
+* drag an "inject" node to your flow
+* drag the "function" node
+* drag the "ui_chart" node 
+* connect all nodes: inject->function->ui_chart
+* code the function and set up the ui_chart and don't forget to deploy the flow
+* look at your results at dashboard 
+
+### Example of all ui_chart visualizations
+<img width="681" alt="Screenshot 2025-04-17 at 09 32 38" src="https://github.com/user-attachments/assets/2ef8c197-d10f-4e97-b34d-f6b4cfceb12b" />
+
+
+## ui_gauge
+# Is used to display single numerical values in a circular format—ideal for real-time sensor readings like temperature, humidity, pressure, etc.
+
+## Display Configuration
+* Group: Assigns the chart to a dashboard group
+* Type: Defines the style of the gauge.
+
+Options are:
+
+* Gauge (default circular dial)
+
+* Donut (semi-circle gauge)
+
+* Level (horizontal fill bar)
+
+* Compass (directional needle)
+
+* Label: This is the text shown above the gauge
+* Value format: Controls how the value is shown inside the gauge.
+Syntax: {{value}}:
+
+* {{value | number:1}} → 1 decimal place
+
+* {{value | number:3}}°C → 3 decimals with °C
+
+* {{value}}% → adds a percent sign
+
+* Units: Optional sub-label (shown under the value)
+* Range: Set the minimum and maximum values that the gauge will accept and display
+* Color Gradient: Defines how the gauge color changes across the value range
+* Fill Gauge from Centre: If checked, fills from the center outwards instead of clockwise.
+
+### One of the possible sways to set up a basic ui_gauge is to:
+* Drag an "inject" , "function" and "ui_gauge" nodes into the flow
+* connect all nodes: inject->function->ui_chart
+* code the function and set up the ui_gauge and don't forget to deploy the flow
+* go to the dashboard
+
+### Example of all ui_chart visualizations
+<img width="648" alt="Screenshot 2025-04-17 at 10 36 03" src="https://github.com/user-attachments/assets/e4ca1a3b-08e6-40a9-b3e7-78bae4ac32bf" />
+
+## ui_text and ui_text_input
+ui_text_input allows users to input values manually into the dashboard. You can process those values for logic, control, or display purposes.
+
+## Display Configuration
+
+* Group: Select the UI group where the widget will appear.
+
+* Size: Auto or custom
+
+* Label: Text label displayed above or next to the input field
+* Tooltip: Text label displayed above or next to the input field
+* Mode: Data type for input: text, number, email, password, etc
+* Delay: Time delay before output is sent after typing
+* if msg arrives: Determines if external msg.payload overrides the input value
+
+
+## ui_text is read-only and is used to show dynamic values (like temperature, sensor status, etc.) in a formatted way. Not editable for the viewer. 
+
+# Simple setup
+
+* drag an "ui_text_input" node to your flow
+* drag the "ui_text" node
+* connect all nodes: ui_text_input->ui_text
+* set up both nodes
+* go to the dashboard and test it out
+
+
+### Example of ui_text and ui_text_input
+<img width="649" alt="Screenshot 2025-04-17 at 10 59 58" src="https://github.com/user-attachments/assets/fd8dea6f-8c0d-4142-a26a-7978e21b220c" />
+
+
+## ui_slider
+
+The ui_slider allows users to select a value within a defined range by dragging a handle across a horizontal bar. It's useful for inputting numeric values like setting temperature thresholds, brightness, volume, or controlling levels in IoT systems.
+
+## sample flow
+* drag an "ui_slider" node to your flow
+* drag the "ui_text" node
+* connect all nodes: ui_slider->ui_text
+* set up both nodes
+* go to the dashboard and try drugging the slider 
+
+## example of using ui_slider
+<img width="361" alt="Screenshot 2025-04-17 at 11 06 35" src="https://github.com/user-attachments/assets/8bf9d22c-dffe-440f-9849-32d5e5f4a7c9" />
+
+
+## ui_switch
+The ui_switch node provides a toggle switch that lets users turn something on or off. It’s perfect for controlling things like lights, pumps, fans, alarms, and triggering logic in your flows.
+
+##Configuration Options 
+* Group: Select the dashboard group this switch belongs to.
+
+* Size: Controls the width and height of the switch 
+
+* Label: Text shown next to the switch, such as "Power", "Status" etc
+
+* On Payload: the value sent in msg.payload when the switch is turned ON.
+Example: true, 1, "ON", etc.
+
+* Off Payload: The value sent in msg.payload when the switch is turned OFF.
+Example: false, 0, "OFF", etc.
+
+* On Label: Custom label inside the switch when it’s toggled ON.
+Example: ON, Enabled
+
+* Off Label: Label shown when switch is toggled OFF.
+Example: OFF, Disabled
+
+* Colour When On: Lets you choose a color for the ON state.
+
+* Colour When Off: Lets you choose a color for the OFF state.
+
+* Pass-through: When checked, allows incoming messages to pass through the switch output without blocking them.
+
+
+## sample flow
+* drag an "ui_switch" node to your flow
+* drag the "ui_text" node
+* connect all nodes: ui_switch->ui_text
+* set up both nodes
+* go to the dashboard and try toggling it on and off 
+
+## example of using ui_switch
+<img width="317" alt="Screenshot 2025-04-17 at 11 09 35" src="https://github.com/user-attachments/assets/75f2bece-8d42-48c2-9041-44df210d45e2" />
 
 
