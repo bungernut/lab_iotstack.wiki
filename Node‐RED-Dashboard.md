@@ -76,11 +76,11 @@ Boolean (true/false values)
 * Monitor how values dynamically change on dashboard at the same time as they change in msg.payload
 
 
+### ui_chart
 
-![Example of how Dashboard can be used for visualization of sensor's data](http
-<img width="550" alt="Screenshot 2025-02-27 at 11 16 18" src="https://github.com/user-attachments/assets/62a424bd-46a3-4449-b1d5-3cd63b1ea2e0" />
-s://tech.scargill.net/wp-content/uploads/2018/04/image.png)
-* Resources 
+[Example of all ui_chart visualizations]
+(<img width="681" alt="Screenshot 2025-04-17 at 09 32 38" src="https://github.com/user-attachments/assets/2ef8c197-d10f-4e97-b34d-f6b4cfceb12b" />)
+
 
 
 
