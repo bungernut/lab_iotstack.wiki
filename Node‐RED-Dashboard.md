@@ -137,26 +137,27 @@ It allows you to visualize real-time data in various chart forms that we will di
 * Group: Assigns the chart to a dashboard group
 * Label: This is the title shown above the chart on the dashboard
 * Chart type: to select how your data will be visualized. 
-Options are: 
- - line 
- - bar (vertical)
- - horizontal bar 
- - pie 
- - polar area 
- - radar 
- - Legend: Shows labels for each data series
- - X-axis: Controls how much data over time to display or display a fixed number of points
- - Y-axis: Defines the value range shown vertically. Minimum expected value and maximum expected value
- - X-axis Label: Format for displaying timestamps along the X-axis.
-* as UTC: toggle to display in Coordinated Universal Time instead of local time.
-* Series Colours: You can assign different colors to differentiate multiple inputs.
-* Interpolate (for linear graph)
-Controls how the lines are drawn between points:
-* linear: Straight lines between points
-* step: Creates step-wise plots
-* bezier, cubic, cubic-mono: Smooth curves 
+Options are -  
+  - line 
+  - bar (vertical)
+  - horizontal bar 
+  - pie 
+  - polar area 
+  - radar 
+  - Legend: Shows labels for each data series
+  - X-axis: Controls how much data over time to display or display a fixed number of points
+  - Y-axis: Defines the value range shown vertically. Minimum expected value and maximum expected value
+  - X-axis Label: Format for displaying timestamps along the X-axis.
+  - as UTC: toggle to display in Coordinated Universal Time instead of local time.
+  - Series Colours: You can assign different colors to differentiate multiple inputs.
+  - Interpolate (for linear graph)
 
-### One of the possible sways to set up a basic `ui_chart` is to:
+Controls how the lines are drawn between points:
+  - linear: Straight lines between points
+  - step: Creates step-wise plots
+  - bezier, cubic, cubic-mono: Smooth curves 
+
+## One of the possible sways to set up a basic `ui_chart` is to:
 * drag an "inject" node to your flow
 * drag the "function" node
 * drag the "ui_chart" node 
@@ -237,7 +238,7 @@ ui_text_input allows users to input values manually into the dashboard. You can 
 * go to the dashboard and test it out
 
 
-## Example of ui_text and ui_text_input
+## Example of `ui_text` and `ui_text_input`
 <img width="649" alt="Screenshot 2025-04-17 at 10 59 58" src="https://github.com/user-attachments/assets/fd8dea6f-8c0d-4142-a26a-7978e21b220c" />
 
 
@@ -306,7 +307,7 @@ Example: OFF, Disabled
 * set up both nodes
 * go to the dashboard and try toggling it on and off 
 
-## Example of using ui_switch
+## Example of using `ui_switch`
 <img width="317" alt="Screenshot 2025-04-17 at 11 09 35" src="https://github.com/user-attachments/assets/75f2bece-8d42-48c2-9041-44df210d45e2" />
 
 ## `ui_button`
@@ -314,15 +315,15 @@ The `ui_button` node allows you to trigger flows through a user interface button
 
 # Configuration Fields:
 
-- Icon: (Optional) You can add Material Design or Font Awesome icons (e.g., fa-refresh, fa-play, fa-trash).
+- Icon: (Optional) You can add Material Design or Font Awesome icons (e.g., fa-refresh, fa-play)
 
-- Color: Change text color (e.g., white).
+- Color: Change text color 
 
-- Background: Change background color (e.g., green for "Refresh", red for "Clear").
+- Background: Change background color (green for "Refresh", red for "Clear").
 
-- Payload: The value that will be sent when the button is pressed (e.g., [] to clear chart, or 1 to trigger logic).
+- Payload: The value that will be sent when the button is pressed (e.g., [] to clear chart, or 1 to trigger logic)
 
-- Topic: Optional tag to identify the button’s action.
+- Topic: Optional tag to identify the button’s action
 
 Name: An internal name to help identify the node in your flow.
 ## Example of using `ui_button`
