@@ -330,6 +330,123 @@ Name: An internal name to help identify the node in your flow.
 <img width="586" alt="Screenshot 2025-04-23 at 01 08 37" src="https://github.com/user-attachments/assets/8960b7a6-bbdb-459a-aad0-3e6a35e143c7" />
 
 
+## `ui_template`
+The `ui_template` node allows you to insert custom HTML and CSS into your Node-RED dashboard. Which makes it the most customizable and flexible nodes since you can create with it custom layouts, format your own widgets, embed your own images, charts etc.
+
+## Simple setup
+
+* drag an "ui_template" node to your flow
+* adjust the configuration and past your code into a template section
+* assign it to a dashboard group and adjust the size.
+* deploy your changes go to the dashboard and test it out
+
+## Display Configuration
+- Group: assign the widget to a specific dashboard group 
+
+- Name: changes label of node to help organize your flows (optional)
+
+- Size: Choose width/height units for the space your `ui_template` will take
+
+- Template: Paste your custom HTML code
+
+## General Customization Options
+
+- HTML (for structure)
+
+- CSS (for styling elements)
+
+## Example: Overlaying Sensor Data on a P&ID Diagram
+The `ui_template` was used to display a P&ID diagram with sensor values that update dynamically and overlayed on top of it.
+
+## Image Setup
+To paste image of the P&ID diagram into the dashboard the format from png was changed to a base64 encoded string and an <img> tag was used in HTML code.
+
+## Code snippet for two of the sensors overview
+This code displays an image of the P&ID diagram with 2 sensor values PT1 and MFC displayed on top of the image.
+
+```<div style="width: 100%; height: 100%; overflow: hidden;">
+  <img src="data:image/png;base64,..." style="width: 100%; height: 100%;">
+
+  <div style="position: absolute; top: 375px; left: 755px; color: red;">
+    PT1: {{msg.payload.PT1}} Bar
+  </div>
+
+  <div style="position: absolute; top: 290px; left: 630px;">
+    <span style="color: blue;">MFC:</span>
+    <span style="color: black;">{{msg.payload.MFC}} slm</span>
+  </div>
+</div> 
+```
+
+## HTML and CSS structure explanation
+- `<div>` defines a section or container
+- `<div style="..">` is the CSS property that sets up layout
+   - width: 100%; height: 100%; → fills all dashboard space
+   - overflow: hidden; → cuts off content outside of the container (prevents scrollbars)
+- `<img>` embeds the base64 image
+- `position: absolute` allows to place the element in the specific position
+  - `top` and `left` in px used to position the element in the top left corner
+  -  `color: x;` sets the text color. Replace x with a valid CSS color value
+- `{{msg.payload.name_of_the_sensor}}` a binding that inserts the real-time data
+- `<span>` used to style parts of a line differently. In the code example MFC was in blue color and value of MFC was in black
+
+## How to display sensor data dynamically on the P&ID diagram
+
+To dynamically display live sensor values on top of the P&ID diagram you will need to combine bindings `{{msg.payload.name_of_the_sensor}}`, function nodes with msg.topic set per sensor, and a join node to combine data form multiple sensors.
+
+**Use Template Binding**
+
+`PT1: {{msg.payload.PT1}} Bar` will automatically update the dashboard when a new msg.payload containing PT1 is received. Where Bar is a sensor unit.
+
+**Function Node configuration**
+
+Each sensor’s function node should output:
+
+- The value as `msg.payload`
+- The label as `msg.topic`
+
+_For example:_
+`msg.topic = "PT1";`    // where "PT1" is sensor's name used in the HTML. Names are case-sensitive and must match the name used in template.
+
+**What's a join node**
+
+`join` node can collects multiple messages while using `msg.topic` as key outputting a combined `msg.payload` object. 
+
+### How to set up `join` node:
+
+- Drag a join node into your flow
+
+- Set it to Manual mode
+
+- Combine each msg.payload into a key/value object
+
+- Use msg.topic as the key
+
+- Set the count to the number of sensors (in our case 4)
+
+- Enable "and every subsequent message" to allow continuous updates
+
+## Final setup summary
+
+- Drag your `ui_template` node into the flow
+
+- Insert your base64 PNG using <img> element
+
+- Paste your custom HTML code into the template
+
+- Create function nodes for each sensor and set:
+
+   - msg.payload = sensor value
+
+   - msg.topic = "name_of_the_sensor"
+
+- Use a join node to combine all sensor values 
+
+- Connect all nodes: all `function` nodes from your sensors → `join` node → `ui_template` node
+
+- Deploy and look over at dashboard to adjust the location of sensor values on the P&ID diagram image
+
+## Example of how this `ui_template` will look like
+<img width="880" height="595" alt="Screenshot 2025-07-10 at 09 16 46" src="https://github.com/user-attachments/assets/6d02fbc0-747c-45f7-9b6a-39130e619196" />
 
 
-***
