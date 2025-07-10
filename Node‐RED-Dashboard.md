@@ -422,7 +422,7 @@ _For example:_
 
 - Use msg.topic as the key
 
-- Set the count to the number of sensors (in our case 4)
+- Set the count to the number of sensors (in our case 5)
 
 - Enable "and every subsequent message" to allow continuous updates
 
