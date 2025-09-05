@@ -4,9 +4,13 @@ Node-RED Dashboard is a set of nodes that allows users to create a web-based use
 
 ## Accessing Node-RED Dashboard
 
-To access Node-RED Dashboard you need to open [http://localhost:1880/ui](http://localhost:1880/ui)
+To access Node-RED Dashboard, open [http://localhost:1880/ui](http://localhost:1880/ui) in your browser.
 
-## Installation 
+## Installation of Node-RED
+To install Node-RED using Docker, please refer to the [Readme](https://github.com/bungernut/lab_iotstack/blob/main/README.md). 
+
+
+## Installation of Node-RED dashboard
 * Install the node-red-dashboard package
 * Click on the top-right menu "Manage palette".
 * Go to the Install tab.
@@ -24,10 +28,7 @@ To access Node-RED Dashboard you need to open [http://localhost:1880/ui](http://
 
 * `ui_button`: A clickable button that can trigger flows or actions when pressed and be customized by color, background and etc.
 * `ui_switch`: supports on/off values different icons and colors change based on the state.
-* `ui_slider`: A horizontal slider that supports custom min/max ranges and step size.
-~~* Numeric Input: A number input widget with increment and decrement buttons.~~
-~~*Dropdown: A selection widget supporting multiple label-value pairs, with options dynamically set via msg.options.~~
-~~*Form: A composite widget that gathers multiple inputs and submits them as a single message.~~
+* `ui_slider`: A horizontal slider that supports within custom min/max ranges and step size.
 
 
 
@@ -35,9 +36,9 @@ To access Node-RED Dashboard you need to open [http://localhost:1880/ui](http://
 
 * `ui_text`: a read-only widget for displaying static or dynamic text values.
 * `ui_text_input`: provides user with an input field that supports text, password, email, number, telephone input and color, time, daytime, week, month picker.
-* `ui_gauge`: displays numeric value in four styles—standard: gauge, donut, compass, and level. Has custom color ranges.
-* `ui_chart`: visualizes time series or categorical data. Supports line, bar, and pie, polar, radar charts. Supports multiple data series, color customization.
-~~* Notification: Displays alerts as toast pop-ups or dismissible alert boxes. Can be targeted to specific users.~~
+* `ui_gauge`: displays numeric value in four types: gauge, donut, compass, and level. Has custom color and value ranges.
+* `ui_chart`: visualizes numeric data as time series or categories. Supports line, bar, and pie, polar, radar charts. Supports multiple data series, color customization.
+
 
 # Passing dynamic data
 
@@ -115,19 +116,6 @@ The inject node, also referred to as the timestamp node, is used to trigger a fl
   - Specify a time range when the node is allowed to inject
 
 * Name: Optional label to make the node recognizable in your flow
-
-~~Example Setup:~~
-
-~~To simulate periodic data updates:~~
-
-~~Set Payload type to Number and value to 0 (or leave as timestamp if needed)~~
-
-~~Enable Repeat every 1 second (or preferred interval)~~
-
-~~Connect to a Function node that modifies msg.payload with random values or sensor logic~~
-
-~~Connect it to a visualization node (e.g., ui_chart, ui_gauge) and deploy the flow~~
-
 
 
 ## `ui_chart`
@@ -351,30 +339,39 @@ The `ui_template` node allows you to insert custom HTML and CSS into your Node-R
 
 ## General Customization Options
 
-- HTML (for structure)
+- HTML (for structure) and content of the widget
 
-- CSS (for styling elements)
+- CSS (for styling elements such as position, color, font etc.)
 
 ## Example: Overlaying Sensor Data on a P&ID Diagram
 The `ui_template` was used to display a P&ID diagram with sensor values that update dynamically and overlayed on top of it.
 
 ## Image Setup
-To paste image of the P&ID diagram into the dashboard the format from png was changed to a base64 encoded string and an <img> tag was used in HTML code.
 
-## Code snippet for two of the sensors overview
+To paste image of the P&ID diagram into the dashboard the format from png was changed to a base64 encoded string and an <img> tag was used in HTML code. Base64 is a way to encode binary data (such as images) into a text format that can be embedded directly in HTML. Follow instructions below to convert your png into a base64 string on MAC.
+* Open terminal
+* paste command: base64 -i "you_image_file_name" -o encoded.txt
+* if you want to make sure that file was created paste command: ls encoded.txt
+* open encoded.txt and copy the string from encoded.txt to the ui_template code, so it will look like this
+
+```
+<img src="data:image/png;base64, YOUR_BASE64_STRING_HERE" style="width: 100%; height: 100%;">
+```
+
+# `ui_template` Code Breakdown 
+
+## Code snippet for two of the sensors 
 This code displays an image of the P&ID diagram with 2 sensor values PT1 and MFC displayed on top of the image.
 
-```<div style="width: 100%; height: 100%; overflow: hidden;">
-  <img src="data:image/png;base64,..." style="width: 100%; height: 100%;">
+```
+<div style="position: absolute; top: 274px; left: 282px; font-size: 10px; font-weight: bold; background-color: white; border: 1px solid black; font-family: monospace; padding: 2px"> 
+<span style="color: red;">PT1:</span>
+<span style="color: black;">{{msg.payload.PT1}} Bar</span> 
+</div>
 
-  <div style="position: absolute; top: 375px; left: 755px; color: red;">
-    PT1: {{msg.payload.PT1}} Bar
-  </div>
-
-  <div style="position: absolute; top: 290px; left: 630px;">
-    <span style="color: blue;">MFC:</span>
-    <span style="color: black;">{{msg.payload.MFC}} slm</span>
-  </div>
+<div style="position: absolute; top: 261px; left: 615px; font-size: 10px; font-weight: bold; background-color: white; border: 1px solid black; font-family: monospace; padding: 2px"> 
+<span style="color: blue;">MFC:</span> 
+<span style="color: black;">{{msg.payload.MFC}} slm</span> 
 </div> 
 ```
 
@@ -385,14 +382,30 @@ This code displays an image of the P&ID diagram with 2 sensor values PT1 and MFC
    - overflow: hidden; → cuts off content outside of the container (prevents scrollbars)
 - `<img>` embeds the base64 image
 - `position: absolute` allows to place the element in the specific position
-  - `top` and `left` in px used to position the element in the top left corner
+  - `top` and `left` in pixels used to position the element in the top left corner
   -  `color: x;` sets the text color. Replace x with a valid CSS color value
 - `{{msg.payload.name_of_the_sensor}}` a binding that inserts the real-time data
 - `<span>` used to style parts of a line differently. In the code example MFC was in blue color and value of MFC was in black
+- `font-family: monospace` makes spacing consistent across characters
+- `font-size: 10px;` sets the size of the text
+- `font-weight: bold;` which turns the text bold
+- `background-color: white;` sets background color to white for better readability 
+- `border: 1px solid black;` adds a thin black border around the text box
+- `padding: 2px;` ads space between the border and text itself
+
+
+## Custom color based on value of the sensor
+```
+<span style="color: {{msg.payload['Pneumatic Valve'] === 'OPEN' ? 'red' : 'green'}};">
+{{msg.payload["Pneumatic Valve"]}}
+</span>
+```
+* Dynamically changes text color in that case to red when (valve) is open and to green when (valve) closed. We don't want valve to be open; hence, green indicates normal state of valve.
+* This setup works using conditional logic
 
 ## How to display sensor data dynamically on the P&ID diagram
 
-To dynamically display live sensor values on top of the P&ID diagram you will need to combine bindings `{{msg.payload.name_of_the_sensor}}`, function nodes with msg.topic set per sensor, and a join node to combine data form multiple sensors.
+To dynamically display live sensor values on top of the P&ID diagram you will need to combine bindings `{{msg.payload.name_of_the_sensor}}`, function nodes with msg.topic set per sensor, and a join node to combine data from multiple sensors.
 
 **Use Template Binding**
 
@@ -406,7 +419,7 @@ Each sensor’s function node should output:
 - The label as `msg.topic`
 
 _For example:_
-`msg.topic = "PT1";`    // where "PT1" is sensor's name used in the HTML. Names are case-sensitive and must match the name used in template.
+`msg.topic = "PT1";`    // where "PT1" is sensor's name used in the HTML. Names are case-sensitive and every `msg.topic` must match the name used in template.
 
 **What's a join node**
 
@@ -446,7 +459,119 @@ _For example:_
 
 - Deploy and look over at dashboard to adjust the location of sensor values on the P&ID diagram image
 
-## Example of how this `ui_template` will look like
-<img width="880" height="595" alt="Screenshot 2025-07-10 at 09 16 46" src="https://github.com/user-attachments/assets/6d02fbc0-747c-45f7-9b6a-39130e619196" />
 
+## Tips for organizing and customizing
+
+* Group sensors from say groups color, such as 'PT' sensors red
+
+* Keep font-size and borders consistent and make them visible
+
+* Use padding and background-color (in my case white) to improve text visibility and readability
+
+* Adjust images size and lay out sensors next to the diagrams but make sure to improve readability, not lower it
+
+* Play around with different sensor's designs and select ones that works the best in your opinion 
+
+## Example of how this `ui_template` will look like
+<img width="1182" height="703" alt="Screenshot 2025-09-05 at 02 06 34" src="https://github.com/user-attachments/assets/4969dea7-5c9c-403e-adcd-32eb57f007b7" />
+
+### Full final code for the P&ID diagram that was used in `ui_template`
+
+```html
+<div style="width: 100%; height: 100%; overflow: hidden; position: relative;">
+  <img src="data:image/png;base64, name_of_the_64base_string "
+style="width: 100%; height: 100%;">
+  <div style="position: absolute; top: 274px; left: 282px; font-size: 10px; font-weight: bold; background-color: white; border: 1px solid black; font-family: monospace; padding: 2px">
+    <span style="color: red;">PT1:</span>
+    <span style="color: black;">{{msg.payload.PT1}} Bar</span>
+  </div>
+
+  <div style="position: absolute; top: 240px; left: 435px; font-size: 10px; font-weight: bold; background-color: white; border: 1px solid black; font-family: monospace; padding: 2px">
+    <span style="color: red;">PT2:</span>
+    <span style="color: black;">{{msg.payload.PT2}} Bar</span>
+  </div>
+  
+  <div style="position: absolute; top: 160px; left: 695px; font-size: 10px; font-weight: bold; background-color: white; border: 1px solid black; font-family: monospace; padding: 2px">
+    <span style="color: red;">PT3:</span>
+    <span style="color: black;">{{msg.payload.PT3}} Bar</span>
+  </div>
+
+  <div style="position: absolute; top: 31px; left: 192px; font-size: 10px; font-weight: bold; background-color: white; border: 1px solid black; font-family: monospace; padding: 2px">
+    <span style="color: red;">PT4:</span>
+    <span style="color: black;">{{msg.payload.PT4}} Bar</span>
+  </div>
+
+  <div style="position: absolute; top: 385px; left: 190px; font-size: 10px; font-weight: bold; background-color: white; border: 1px solid black; font-family: monospace; padding: 2px">
+    <span style="color: red;">PT5:</span>
+    <span style="color: black;">{{msg.payload.PT5}} Bar</span>
+  </div>
+  
+  <div style="position: absolute; top: 261px; left: 615px; font-size: 10px; font-weight: bold; background-color: white; border: 1px solid black; font-family: monospace; padding: 2px">
+    <span style="color: blue;">MFC:</span>
+    <span style="color: black;">{{msg.payload.MFC}} slm</span>
+  </div>
+
+  <div style="position: absolute; top: 492px; left: 70px; font-size: 10px; font-weight: bold; background-color: white; border: 1px solid black; font-family: monospace; padding: 2px">
+    <span style="color: green;">Vacuum:</span>
+    <span style="color: black;">{{msg.payload.Vacuum}} mTorr</span>
+  </div>
+  
+  <div style="position: absolute; top: 378px; left: 440px; font-size: 10px; font-weight: bold; background-color: white; border: 1px solid black; font-family: monospace; padding: 2px">
+    <span style="color: navy;">MFM:</span>
+    <span style="color: black;">{{msg.payload.MFM}} slm</span>
+  </div>
+  
+  <div style="position: absolute; top: 246px; left: 46px; font-size: 10px; font-weight: bold; background-color: white; border: 1px solid black; font-family: monospace; padding: 2px">
+    <span style="color: darkred;">T11:</span>
+    <span style="color: black;">{{msg.payload.T11}} K</span>
+  </div>
+  
+  <div style="position: absolute; top: 564px; left: 123px; font-size: 10px; font-weight: bold; background-color: white; border: 1px solid black; font-family: monospace; padding: 2px">
+    <span style="color: darkred;">T12:</span>
+    <span style="color: black;">{{msg.payload.T12}} K</span>
+  </div>
+  
+  <div style="position: absolute; top: 588px; left: 123px; font-size: 10px; font-weight: bold; background-color: white; border: 1px solid black; font-family: monospace; padding: 2px">
+    <span style="color: darkred;">T13:</span>
+    <span style="color: black;">{{msg.payload.T13}} K</span>
+  </div>
+  
+  <div style="position: absolute; top: 628px; left: 192px; font-size: 10px; font-weight: bold; background-color: white; border: 1px solid black; font-family: monospace; padding: 2px">
+    <span style="color: darkred;">T14:</span>
+    <span style="color: black;">{{msg.payload.T14}} K</span>
+  </div>
+  
+  <div style="position: absolute; top: 637px; left: 280px; font-size: 10px; font-weight: bold; background-color: white; border: 1px solid black; font-family: monospace; padding: 2px">
+    <span style="color: darkred;">T15:</span>
+    <span style="color: black;">{{msg.payload.T15}} K</span>
+  </div>
+  
+  <div style="position: absolute; top: 594px; left: 347px; font-size: 10px; font-weight: bold; background-color: white; border: 1px solid black; font-family: monospace; padding: 2px">
+    <span style="color: darkred;">T16:</span>
+    <span style="color: black;">{{msg.payload.T16}} K</span>
+  </div>
+  
+  <div style="position: absolute; top: 521px; left: 317px; font-size: 10px; font-weight: bold; background-color: white; border: 1px solid black; font-family: monospace; padding: 2px">
+    <span style="color: darkred;">T17:</span>
+    <span style="color: black;">{{msg.payload.T17}} K</span>
+  </div>
+  
+  <div style="position: absolute; top: 492px; left: 317px; font-size: 10px; font-weight: bold; background-color: white; border: 1px solid black; font-family: monospace; padding: 2px">
+    <span style="color: darkred;">T18:</span>
+    <span style="color: black;">{{msg.payload.T18}} K</span>
+  </div>
+  
+  <div style="position: absolute; top: 378px; left: 322px; font-size: 10px; font-weight: bold; background-color: white; border: 1px solid black; font-family: monospace; padding: 2px">
+    <span style="color: purple;">XePump:</span>
+    <span style="color: black;">{{msg.payload.XePump}} Volts</span>
+  </div>
+  
+  <div style="position: absolute; top: 150px; left: 220px; font-size: 10px; font-weight: bold; background-color: white; border: 1px solid black; font-family: monospace; padding: 2px">
+    <span style="color: black;">Pneumatic Valve:</span>
+    <span style="color: {{msg.payload['Pneumatic Valve'] === 'OPEN' ? 'red' : 'green'}};">
+    {{msg.payload["Pneumatic Valve"]}}
+  </span>
+  </div>
+ </div>
+```
 
